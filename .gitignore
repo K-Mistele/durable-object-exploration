@@ -14,3 +14,7 @@ dist/
 
 # Riptide artifacts (cloud-synced)
 .humanlayer/tasks/
+.dev.vars
+
+# Local imported repo checkouts used for pipeline testing (each has its own .git)
+repos/

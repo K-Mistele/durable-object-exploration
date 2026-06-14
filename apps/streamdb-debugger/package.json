@@ -1,0 +1,33 @@
+{
+  "name": "streamdb-debugger",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@durable-object-exploration/git-range-diff-db": "workspace:*",
+    "@durable-streams/client": "^0.2.6",
+    "@durable-streams/state": "^0.3.1",
+    "@pierre/diffs": "^1.1.19",
+    "@pierre/trees": "^1.0.0-beta.4",
+    "@tanstack/db": "^0.6.0",
+    "@tanstack/react-db": "^0.1.86",
+    "@tanstack/react-router": "^1.139.3",
+    "@tanstack/react-router-devtools": "^1.139.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.3.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "latest"
+  }
+}

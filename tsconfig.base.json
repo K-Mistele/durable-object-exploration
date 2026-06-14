@@ -6,7 +6,8 @@
     "moduleResolution": "Bundler",
     "baseUrl": ".",
     "paths": {
-      "@durable-object-exploration/core": ["packages/durable-object-core/src/index.ts"]
+      "@durable-object-exploration/core": ["packages/durable-object-core/src/index.ts"],
+      "@durable-object-exploration/git-range-diff-db": ["packages/git-range-diff-db/src/index.ts"]
     },
     "strict": true,
     "ignoreDeprecations": "6.0",

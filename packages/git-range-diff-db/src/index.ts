@@ -48,10 +48,13 @@ export const commitSchema = z.object({
   hash: z.string(),
   parents: z.array(z.string()),
   ordinal: z.number(),
-  message: z.string().optional(),
-  authorName: z.string().optional(),
-  authorEmail: z.string().optional(),
-  committedAt: z.string().optional(),
+  message: z.string(),
+  authorName: z.string(),
+  authorEmail: z.string(),
+  committerName: z.string(),
+  committerEmail: z.string(),
+  authoredAt: z.number(),
+  committedAt: z.number(),
 });
 
 export const fileVersionSchema = z.object({
