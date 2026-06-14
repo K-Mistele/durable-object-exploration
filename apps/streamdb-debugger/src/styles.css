@@ -183,6 +183,9 @@ p { color: var(--muted); }
 /* ── Diff page (trees + diffs) ────────────────────────────────── */
 .range-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; padding: 1rem; }
 .range-controls label { display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.range-controls .label-row { display: flex; align-items: center; gap: 0.45rem; }
+.live-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: rgba(214, 255, 107, 0.16); color: var(--accent); font-size: 0.6rem; letter-spacing: 0.1em; }
+.live-pill::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 999px; background: var(--accent); animation: pulse 1.1s ease-in-out infinite; }
 
 .viewer-grid { display: grid; grid-template-columns: minmax(260px, 0.34fr) minmax(0, 1fr); gap: 1rem; min-height: 680px; }
 .tree-panel, .diff-panel { min-height: 680px; }

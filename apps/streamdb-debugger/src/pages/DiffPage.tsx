@@ -151,7 +151,8 @@ function DiffPane({ file }: { file?: ChangedFile }) {
 export function DiffPage() {
   const store = useStreamStore();
   const [fromOrdinal, setFromOrdinal] = useState<number | undefined>();
-  const [toOrdinal, setToOrdinal] = useState<number | undefined>();
+  // "latest" follows the stream head live; a number pins to a specific commit.
+  const [toMode, setToMode] = useState<"latest" | number>("latest");
   const [selectedPath, setSelectedPath] = useState<string | undefined>();
 
   const { data: branches = [] } = useLiveQuery((q) => q.from({ branch: db.collections.branch }));
@@ -161,16 +162,21 @@ export function DiffPage() {
   const { data: fileVersions = [] } = useLiveQuery((q) => q.from({ version: db.collections.fileVersions }));
 
   const branch = branches[0];
+
+  // Newest ordinal on the stream — recomputed live as commits arrive. Takes the
+  // max of the branch head and the commit collection so it stays correct even if
+  // a commit lands before its branch upsert.
+  const latestOrdinal = useMemo(
+    () => Math.max(branch?.headOrdinal ?? 0, 0, ...commits.map((commit) => commit.ordinal)),
+    [branch?.headOrdinal, commits],
+  );
+  const latestCommit = commits.find((commit) => commit.ordinal === latestOrdinal);
+
   const range = useMemo(() => {
     const base = branch?.baseOrdinal ?? 0;
-    const head = branch?.headOrdinal ?? Math.max(0, ...commits.map((commit) => commit.ordinal));
-    return { from: fromOrdinal ?? base, to: toOrdinal ?? head };
-  }, [branch, commits, fromOrdinal, toOrdinal]);
-
-  useEffect(() => {
-    setFromOrdinal(undefined);
-    setToOrdinal(undefined);
-  }, [branch?.headCommit]);
+    const to = toMode === "latest" ? latestOrdinal : toMode;
+    return { from: fromOrdinal ?? base, to };
+  }, [branch?.baseOrdinal, fromOrdinal, toMode, latestOrdinal]);
 
   const changedFiles = useMemo<ChangedFile[]>(() => {
     const grouped = new Map<string, FileVersion[]>();
@@ -234,7 +240,7 @@ export function DiffPage() {
             type="button"
             onClick={() => {
               setFromOrdinal(undefined);
-              setToOrdinal(undefined);
+              setToMode("latest");
             }}
           >
             Reset to branch
@@ -255,8 +261,19 @@ export function DiffPage() {
             </select>
           </label>
           <label>
-            To
-            <select value={range.to} onChange={(event) => setToOrdinal(Number(event.target.value))}>
+            <span className="label-row">
+              To
+              {toMode === "latest" ? <span className="live-pill">live</span> : null}
+            </span>
+            <select
+              value={toMode === "latest" ? "latest" : String(toMode)}
+              onChange={(event) =>
+                setToMode(event.target.value === "latest" ? "latest" : Number(event.target.value))
+              }
+            >
+              <option value="latest">
+                latest{latestOrdinal ? ` · #${latestOrdinal}${latestCommit ? ` ${latestCommit.message}` : ""}` : ""}
+              </option>
               {commits.map((commit) => (
                 <option key={commit.hash} value={commit.ordinal}>
                   {commit.ordinal} · {commit.message}
