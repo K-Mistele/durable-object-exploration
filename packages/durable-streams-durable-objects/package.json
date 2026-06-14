@@ -1,0 +1,19 @@
+{
+  "name": "durable-streams-durable-object",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "check": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "conformance": "bash scripts/conformance.sh"
+  },
+  "devDependencies": {
+    "@durable-streams/server-conformance-tests": "^0.3.5",
+    "typescript": "^5.5.2",
+    "wrangler": "^4.100.0"
+  }
+}

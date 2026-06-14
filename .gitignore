@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.turbo/
+.DS_Store
+*.tsbuildinfo
+*.log
+.env
+.env.*
+
+# Cloudflare Workers local state & secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Riptide artifacts (cloud-synced)
+.humanlayer/tasks/

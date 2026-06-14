@@ -1,0 +1,24 @@
+{
+  "name": "artifacts-lab",
+  "version": "0.0.0",
+  "private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev",
+		"check": "tsc --noEmit",
+		"cf-typegen": "wrangler types",
+		"snapshot": "bun run scripts/snapshot.ts",
+		"ensure:push-subscription": "bash scripts/ensure-artifacts-push-subscription.sh"
+	},
+  "dependencies": {
+    "commander": "^12.0.0",
+    "isomorphic-git": "^1.25.0",
+    "memfs": "^4.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "typescript": "^5.5.2",
+    "wrangler": "^4.100.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "durable-object-exploration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' --parallel dev",
+    "build": "bun run --filter '*' build",
+    "check": "bun run --filter '*' check",
+    "clean": "bun run --filter '*' clean",
+    "start": "bun run --filter '@durable-object-exploration/playground' start"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsup": "latest",
+    "typescript": "latest"
+  },
+  "engines": {
+    "bun": ">=1.2.0",
+    "node": ">=20.0.0"
+  }
+}

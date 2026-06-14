@@ -1,0 +1,37 @@
+/**
+ * artifacts-lab — Phase 2 (Cloudflare Artifacts).
+ * Docs: https://developers.cloudflare.com/artifacts/api/workers-binding/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "artifacts-lab",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-12",
+  "observability": {
+    "enabled": true
+  },
+  // Artifacts has no local simulator: "remote": true points `wrangler dev` at the real service.
+  // Requires the Workers Paid plan.
+  "artifacts": [
+    {
+      "binding": "ARTIFACTS",
+      "namespace": "default",
+      "remote": true
+    }
+  ],
+  "vars": {
+    "CLOUDFLARE_ACCOUNT_ID": "de6f5660d148605859f2db08488ed418",
+    "ARTIFACTS_PUSH_QUEUE_ID": "9550d01e413e4f748a95bf41526580ab",
+    "ARTIFACTS_NAMESPACE": "default"
+  },
+  "queues": {
+    "consumers": [
+      {
+        "queue": "artifacts-push-events",
+        "max_batch_size": 1,
+        "max_batch_timeout": 0,
+        "max_concurrency": 1
+      }
+    ]
+  }
+}
